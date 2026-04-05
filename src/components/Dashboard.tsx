@@ -1,9 +1,35 @@
 import { useState } from 'react';
-import { ChevronDown, Globe } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import ActionCard from './ActionCard';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function Dashboard() {
   const [network, setNetwork] = useState('Ethereum');
+
+  // const { wallet } = useWallet()
+
+  // const getAccountsButton = async () => {
+  //     try {
+  //       const _accounts = await wallet?.adapter.provider?.request({
+  //         method: 'eth_accounts',
+  //       });
+  //       if (sdk) {
+  //         // replace for onClickConnect
+  //         const sdkAccounts = get(_accounts, 'result');
+  //         setState({ accounts: sdkAccounts });
+  //         console.log('accounts sdk', accounts);
+  //       }
+  //       return sdk ? get(_accounts, 'result') : _accounts;
+  //     } catch (err) {
+  //       console.error(err);
+  //     }
+  //   };
 
   const actionGroups = [
     {
@@ -57,18 +83,24 @@ export default function Dashboard() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h2 className="text-2xl font-bold text-white mb-1">EVM</h2>
-          <p className="text-gray-400 text-sm">Select network and perform actions</p>
+          <p className="text-muted-foreground text-sm">Select network and perform actions</p>
         </div>
-        
-        <div className="relative inline-block w-full md:w-64">
-          <div 
-            onClick={() => setNetwork(network === 'Ethereum' ? 'BNB Chain' : 'Ethereum')}
-            className="flex items-center gap-3 px-4 py-3 bg-surface border border-white/5 rounded-xl cursor-pointer hover:border-gold/30 transition-all group"
-          >
-            <Globe className="w-5 h-5 text-gold group-hover:scale-110 transition-transform" />
-            <span className="flex-1 text-white font-medium">{network}</span>
-            <ChevronDown className="w-4 h-4 text-gray-500" />
-          </div>
+
+        <div className="w-full md:w-64">
+          <Select value={network} onValueChange={(val) => val && setNetwork(val)}>
+            <SelectTrigger className="bg-surface border-white/5 rounded-xl h-12 focus:ring-primary/30 hover:border-primary/30 transition-all">
+              <div className="flex items-center gap-3">
+                <Globe className="w-5 h-5 text-primary" />
+                <SelectValue placeholder="Select network" />
+              </div>
+            </SelectTrigger>
+            <SelectContent className="bg-surface border-white/10 text-white">
+              <SelectItem value="Ethereum">Ethereum</SelectItem>
+              <SelectItem value="BNB Chain">BNB Chain</SelectItem>
+              <SelectItem value="Polygon">Polygon</SelectItem>
+              <SelectItem value="Avalanche">Avalanche</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
@@ -80,3 +112,4 @@ export default function Dashboard() {
     </div>
   );
 }
+

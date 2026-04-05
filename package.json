@@ -6,20 +6,30 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint . --ext ts,tsx,js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",
+    "@coin98-com/wallet-adapter-base": "0.2.3",
+    "@coin98-com/wallet-adapter-coin98": "0.2.3",
+    "@coin98-com/wallet-adapter-react": "0.2.3",
+    "@coin98-com/wallet-adapter-react-ui": "0.2.3",
     "@fontsource-variable/geist": "^5.2.8",
+    "@seatsio/seatsio-react": "^14.17.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.577.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-router-dom": "^7.13.2",
+    "react-seat-picker": "^1.5.3",
     "shadcn": "^4.1.0",
     "tailwind-merge": "^3.5.0",
-    "tw-animate-css": "^1.4.0"
+    "tailwindcss-animate": "^1.0.7",
+    "tw-animate-css": "^1.4.0",
+    "web3": "^4.16.0",
+    "zustand": "^5.0.12"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
